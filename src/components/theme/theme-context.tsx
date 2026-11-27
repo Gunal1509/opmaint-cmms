@@ -2,7 +2,17 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-export type IndustrialTheme = 'amber' | 'cobalt' | 'orange' | 'daylight' | 'emerald';
+export type IndustrialTheme =
+  | 'amethyst'
+  | 'crimson'
+  | 'toxic'
+  | 'stealth'
+  | 'teal'
+  | 'amber'
+  | 'cobalt'
+  | 'orange'
+  | 'daylight'
+  | 'emerald';
 
 export interface ThemeOption {
   id: IndustrialTheme;
@@ -16,9 +26,54 @@ export interface ThemeOption {
 
 export const THEME_OPTIONS: ThemeOption[] = [
   {
+    id: 'amethyst',
+    name: 'Royal Amethyst',
+    tagline: 'Linear & Vercel Modern Dark SaaS Violet',
+    primaryColor: '#8B5CF6',
+    bgColor: '#0B0914',
+    borderColor: '#8B5CF6',
+    badge: 'POPULAR',
+  },
+  {
+    id: 'crimson',
+    name: 'Crimson Hazard',
+    tagline: 'Emergency Stop-Work & Fire Rescue Red Alert',
+    primaryColor: '#EF4444',
+    bgColor: '#0E0809',
+    borderColor: '#EF4444',
+    badge: 'CRITICAL',
+  },
+  {
+    id: 'toxic',
+    name: 'Toxic Lime',
+    tagline: 'Cyberpunk & Biohazard Neon Acid Glow',
+    primaryColor: '#84CC16',
+    bgColor: '#080A06',
+    borderColor: '#A3E635',
+    badge: 'NEON',
+  },
+  {
+    id: 'stealth',
+    name: 'Stealth Titanium',
+    tagline: 'Monochrome Tesla Minimalist Pitch Black',
+    primaryColor: '#F8FAFC',
+    bgColor: '#000000',
+    borderColor: '#E2E8F0',
+    badge: 'STEALTH',
+  },
+  {
+    id: 'teal',
+    name: 'Matrix Petrol',
+    tagline: 'Deep Ocean Cyan & Aquamarine Refinery',
+    primaryColor: '#06B6D4',
+    bgColor: '#041217',
+    borderColor: '#22D3EE',
+    badge: 'PETROL',
+  },
+  {
     id: 'amber',
     name: 'Safety Amber',
-    tagline: 'Caterpillar / CAT Industrial Heavy Machinery',
+    tagline: 'Caterpillar CAT Heavy Industrial Machinery',
     primaryColor: '#F59E0B',
     bgColor: '#0D0F12',
     borderColor: '#F59E0B',
@@ -69,13 +124,13 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType>({
-  theme: 'amber',
+  theme: 'amethyst',
   setTheme: () => {},
   options: THEME_OPTIONS,
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<IndustrialTheme>('amber');
+  const [theme, setThemeState] = useState<IndustrialTheme>('amethyst');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -85,12 +140,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setThemeState(saved);
         applyTheme(saved);
       } else {
-        // Default to bold new Safety Amber theme
-        setThemeState('amber');
-        applyTheme('amber');
+        // Default to stunning Royal Amethyst
+        setThemeState('amethyst');
+        applyTheme('amethyst');
       }
     } catch {
-      applyTheme('amber');
+      applyTheme('amethyst');
     }
     setMounted(true);
   }, []);

@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --background: #0d0f12;
-  --foreground: #f3f4f6;
-  --primary-color: #f59e0b;
+  --background: #0a0814;
+  --foreground: #f5f3ff;
+  --primary-color: #8b5cf6;
 }
 
 body {
@@ -33,10 +33,285 @@ body {
 }
 
 /* =========================================================================
-   THEME 1: SAFETY AMBER (Caterpillar CAT Heavy Industrial)
+   THEME 1: ROYAL AMETHYST (Linear & Vercel Modern Dark SaaS Violet)
    ========================================================================= */
-[data-theme="amber"],
+[data-theme="amethyst"],
 :root:not([data-theme]) {
+  --background: #0a0814;
+  --card-bg: #120e24;
+  --subtle-bg: #1a1433;
+  --border-color: #2e2154;
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-text: #ffffff;
+  --accent: #a78bfa;
+}
+
+[data-theme="amethyst"] body {
+  background-color: #0a0814 !important;
+  color: #f5f3ff !important;
+}
+
+[data-theme="amethyst"] .bg-slate-950 {
+  background-color: #0a0814 !important;
+}
+
+[data-theme="amethyst"] .bg-slate-900 {
+  background-color: #120e24 !important;
+}
+
+[data-theme="amethyst"] .border-slate-800,
+[data-theme="amethyst"] .border-slate-700 {
+  border-color: #2e2154 !important;
+}
+
+[data-theme="amethyst"] .bg-emerald-600,
+[data-theme="amethyst"] .bg-emerald-700 {
+  background-color: #8b5cf6 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="amethyst"] .bg-emerald-600:hover,
+[data-theme="amethyst"] .bg-emerald-700:hover {
+  background-color: #7c3aed !important;
+}
+
+[data-theme="amethyst"] .text-emerald-400,
+[data-theme="amethyst"] .text-emerald-500 {
+  color: #a78bfa !important;
+}
+
+[data-theme="amethyst"] .bg-emerald-950 {
+  background-color: rgba(139, 92, 246, 0.15) !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  color: #c4b5fd !important;
+}
+
+/* =========================================================================
+   THEME 2: CRIMSON HAZARD (Emergency Stop-Work & Red Alert)
+   ========================================================================= */
+[data-theme="crimson"] {
+  --background: #0c0608;
+  --card-bg: #160c0f;
+  --subtle-bg: #201217;
+  --border-color: #3d1a22;
+  --primary: #ef4444;
+  --primary-hover: #dc2626;
+  --primary-text: #ffffff;
+  --accent: #f87171;
+}
+
+[data-theme="crimson"] body {
+  background-color: #0c0608 !important;
+  color: #fff1f2 !important;
+}
+
+[data-theme="crimson"] .bg-slate-950 {
+  background-color: #0c0608 !important;
+}
+
+[data-theme="crimson"] .bg-slate-900 {
+  background-color: #160c0f !important;
+}
+
+[data-theme="crimson"] .border-slate-800,
+[data-theme="crimson"] .border-slate-700 {
+  border-color: #3d1a22 !important;
+}
+
+[data-theme="crimson"] .bg-emerald-600,
+[data-theme="crimson"] .bg-emerald-700 {
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="crimson"] .bg-emerald-600:hover,
+[data-theme="crimson"] .bg-emerald-700:hover {
+  background-color: #dc2626 !important;
+}
+
+[data-theme="crimson"] .text-emerald-400,
+[data-theme="crimson"] .text-emerald-500 {
+  color: #f87171 !important;
+}
+
+[data-theme="crimson"] .bg-emerald-950 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  color: #fca5a5 !important;
+}
+
+/* =========================================================================
+   THEME 3: TOXIC LIME (Cyberpunk Biohazard Neon Glow)
+   ========================================================================= */
+[data-theme="toxic"] {
+  --background: #070a04;
+  --card-bg: #0f1509;
+  --subtle-bg: #16200d;
+  --border-color: #2b3d1b;
+  --primary: #84cc16;
+  --primary-hover: #65a30d;
+  --primary-text: #000000;
+  --accent: #a3e635;
+}
+
+[data-theme="toxic"] body {
+  background-color: #070a04 !important;
+  color: #f7fee7 !important;
+}
+
+[data-theme="toxic"] .bg-slate-950 {
+  background-color: #070a04 !important;
+}
+
+[data-theme="toxic"] .bg-slate-900 {
+  background-color: #0f1509 !important;
+}
+
+[data-theme="toxic"] .border-slate-800,
+[data-theme="toxic"] .border-slate-700 {
+  border-color: #2b3d1b !important;
+}
+
+[data-theme="toxic"] .bg-emerald-600,
+[data-theme="toxic"] .bg-emerald-700 {
+  background-color: #84cc16 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="toxic"] .bg-emerald-600:hover,
+[data-theme="toxic"] .bg-emerald-700:hover {
+  background-color: #65a30d !important;
+}
+
+[data-theme="toxic"] .text-emerald-400,
+[data-theme="toxic"] .text-emerald-500 {
+  color: #a3e635 !important;
+}
+
+[data-theme="toxic"] .bg-emerald-950 {
+  background-color: rgba(132, 204, 22, 0.15) !important;
+  border-color: rgba(132, 204, 22, 0.4) !important;
+  color: #bef264 !important;
+}
+
+/* =========================================================================
+   THEME 4: STEALTH TITANIUM (Tesla Minimalist Monochrome Pitch Black)
+   ========================================================================= */
+[data-theme="stealth"] {
+  --background: #000000;
+  --card-bg: #0d0d0d;
+  --subtle-bg: #171717;
+  --border-color: #262626;
+  --primary: #f8fafc;
+  --primary-hover: #e2e8f0;
+  --primary-text: #000000;
+  --accent: #ffffff;
+}
+
+[data-theme="stealth"] body {
+  background-color: #000000 !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="stealth"] .bg-slate-950 {
+  background-color: #000000 !important;
+}
+
+[data-theme="stealth"] .bg-slate-900 {
+  background-color: #0d0d0d !important;
+}
+
+[data-theme="stealth"] .border-slate-800,
+[data-theme="stealth"] .border-slate-700 {
+  border-color: #262626 !important;
+}
+
+[data-theme="stealth"] .bg-emerald-600,
+[data-theme="stealth"] .bg-emerald-700 {
+  background-color: #f8fafc !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="stealth"] .bg-emerald-600:hover,
+[data-theme="stealth"] .bg-emerald-700:hover {
+  background-color: #e2e8f0 !important;
+}
+
+[data-theme="stealth"] .text-emerald-400,
+[data-theme="stealth"] .text-emerald-500 {
+  color: #ffffff !important;
+}
+
+[data-theme="stealth"] .bg-emerald-950 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================================
+   THEME 5: MATRIX PETROL (Deep Ocean Cyan & Aquamarine Refinery)
+   ========================================================================= */
+[data-theme="teal"] {
+  --background: #030f14;
+  --card-bg: #091b24;
+  --subtle-bg: #0f2733;
+  --border-color: #1a3d4f;
+  --primary: #06b6d4;
+  --primary-hover: #0891b2;
+  --primary-text: #000000;
+  --accent: #22d3ee;
+}
+
+[data-theme="teal"] body {
+  background-color: #030f14 !important;
+  color: #ecfeff !important;
+}
+
+[data-theme="teal"] .bg-slate-950 {
+  background-color: #030f14 !important;
+}
+
+[data-theme="teal"] .bg-slate-900 {
+  background-color: #091b24 !important;
+}
+
+[data-theme="teal"] .border-slate-800,
+[data-theme="teal"] .border-slate-700 {
+  border-color: #1a3d4f !important;
+}
+
+[data-theme="teal"] .bg-emerald-600,
+[data-theme="teal"] .bg-emerald-700 {
+  background-color: #06b6d4 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="teal"] .bg-emerald-600:hover,
+[data-theme="teal"] .bg-emerald-700:hover {
+  background-color: #0891b2 !important;
+}
+
+[data-theme="teal"] .text-emerald-400,
+[data-theme="teal"] .text-emerald-500 {
+  color: #22d3ee !important;
+}
+
+[data-theme="teal"] .bg-emerald-950 {
+  background-color: rgba(6, 182, 212, 0.15) !important;
+  border-color: rgba(6, 182, 212, 0.4) !important;
+  color: #67e8f9 !important;
+}
+
+/* =========================================================================
+   THEME 6: SAFETY AMBER (Caterpillar CAT Heavy Industrial)
+   ========================================================================= */
+[data-theme="amber"] {
   --background: #0d0f12;
   --card-bg: #15181e;
   --subtle-bg: #1c2028;
@@ -89,7 +364,7 @@ body {
 }
 
 /* =========================================================================
-   THEME 2: STEEL COBALT (Offshore Maritime & High-Tech Chemical)
+   THEME 7: STEEL COBALT (Offshore Maritime & High-Tech Chemical)
    ========================================================================= */
 [data-theme="cobalt"] {
   --background: #080c14;
@@ -143,7 +418,7 @@ body {
 }
 
 /* =========================================================================
-   THEME 3: SAFETY ORANGE (International Hazard Alert)
+   THEME 8: SAFETY ORANGE (International Hazard Alert)
    ========================================================================= */
 [data-theme="orange"] {
   --background: #0c0d10;
@@ -197,7 +472,7 @@ body {
 }
 
 /* =========================================================================
-   THEME 4: DAYLIGHT INDUSTRIAL (High-Contrast Plant Floor Light Mode)
+   THEME 9: DAYLIGHT INDUSTRIAL (High-Contrast Plant Floor Light Mode)
    ========================================================================= */
 [data-theme="daylight"] {
   --background: #f1f5f9;
@@ -272,7 +547,7 @@ body {
 }
 
 /* =========================================================================
-   THEME 5: SAFETY EMERALD (Classic OSHA Green)
+   THEME 10: SAFETY EMERALD (Classic OSHA Green)
    ========================================================================= */
 [data-theme="emerald"] {
   --background: #0f172a;

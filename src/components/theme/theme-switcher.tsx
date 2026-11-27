@@ -23,11 +23,16 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
 
   if (variant === 'inline') {
     return (
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-mono uppercase font-bold text-slate-400 flex items-center gap-1.5">
-          <Palette className="w-3.5 h-3.5 text-amber-400" />
-          <span>Industrial Color Theme:</span>
-        </span>
+      <div className="w-full space-y-2">
+        <div className="flex items-center justify-between">
+          <span className="text-[11px] font-mono uppercase font-bold text-slate-400 flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 text-purple-400" />
+            <span>Industrial Theme & Palette:</span>
+          </span>
+          <span className="text-[10px] font-mono text-purple-400 font-bold">
+            Active: {activeOption.name}
+          </span>
+        </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {options.map((opt) => {
             const isSelected = opt.id === theme;
@@ -38,7 +43,7 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                 onClick={() => setTheme(opt.id)}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
                   isSelected
-                    ? 'bg-slate-800 text-white shadow-md border-amber-400/80 scale-105'
+                    ? 'bg-slate-800 text-white shadow-lg border-purple-400 scale-105 ring-1 ring-purple-400/50'
                     : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border-slate-800 hover:border-slate-700'
                 }`}
                 title={opt.tagline}
@@ -48,7 +53,7 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                   style={{ backgroundColor: opt.primaryColor }}
                 />
                 <span>{opt.name}</span>
-                {isSelected && <Check className="w-3 h-3 text-amber-400 shrink-0" />}
+                {isSelected && <Check className="w-3 h-3 text-purple-400 shrink-0" />}
               </button>
             );
           })}
@@ -74,11 +79,11 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-72 rounded-xl bg-slate-900 border border-slate-700 p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 space-y-1">
-          <div className="px-2.5 py-1.5 border-b border-slate-800 flex items-center justify-between">
+        <div className="absolute right-0 mt-2 w-72 max-h-96 overflow-y-auto rounded-xl bg-slate-900 border border-slate-700 p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 space-y-1">
+          <div className="px-2.5 py-1.5 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-slate-900 z-10">
             <span className="text-[11px] font-mono uppercase font-bold text-slate-400 flex items-center gap-1.5">
-              <Palette className="w-3.5 h-3.5 text-amber-400" />
-              <span>Plant Color Theme</span>
+              <Palette className="w-3.5 h-3.5 text-purple-400" />
+              <span>Plant Color Theme (10)</span>
             </span>
             <span className="text-[10px] font-mono text-slate-500">Live Switch</span>
           </div>
@@ -113,7 +118,7 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                     </div>
                     <p className="text-[10px] text-slate-400 truncate mt-0.5">{opt.tagline}</p>
                   </div>
-                  {isSelected && <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />}
+                  {isSelected && <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />}
                 </button>
               );
             })}

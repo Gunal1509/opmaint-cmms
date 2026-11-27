@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" data-theme="amber">
+    <html lang="en" className="dark" data-theme="amethyst">
       <body className="min-h-screen bg-slate-950 text-slate-100 flex flex-col transition-colors">
         <ThemeProvider>
           <Navbar />
