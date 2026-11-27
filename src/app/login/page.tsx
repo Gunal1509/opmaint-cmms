@@ -74,7 +74,7 @@ export default function LoginPage() {
             </p>
 
             <div className="space-y-3">
-              <div className="text-[11px] font-bold tracking-wider text-slate-400 uppercase font-mono">
+              <div className="text-xs font-bold tracking-wider text-slate-300 uppercase font-mono">
                 1-Click Demo Reviewer Personas
               </div>
 
@@ -82,20 +82,20 @@ export default function LoginPage() {
               <button
                 onClick={() => handleQuickLogin('REQUESTER', 'requester@opmaint.com')}
                 disabled={loading}
-                className="w-full text-left p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-blue-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
+                className="w-full text-left p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-blue-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-blue-950 border border-blue-700 flex items-center justify-center text-blue-400">
+                  <div className="w-10 h-10 rounded-lg bg-blue-950 border border-blue-700 flex items-center justify-center text-blue-400">
                     <HardHat className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-blue-400">
+                    <div className="text-sm font-bold text-white group-hover:text-blue-400">
                       Karthik Subramanian
                     </div>
-                    <div className="text-[11px] text-slate-400">Technician / Contractor Supervisor</div>
+                    <div className="text-xs text-slate-300">Technician / Contractor Supervisor</div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700">
+                <span className="text-xs font-bold px-2.5 py-1 rounded bg-blue-900/60 text-blue-300 border border-blue-700">
                   REQUESTER
                 </span>
               </button>
@@ -104,20 +104,20 @@ export default function LoginPage() {
               <button
                 onClick={() => handleQuickLogin('AREA_OWNER', 'areaowner@opmaint.com')}
                 disabled={loading}
-                className="w-full text-left p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
+                className="w-full text-left p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-amber-950 border border-amber-700 flex items-center justify-center text-amber-400">
+                  <div className="w-10 h-10 rounded-lg bg-amber-950 border border-amber-700 flex items-center justify-center text-amber-400">
                     <Factory className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-amber-400">
+                    <div className="text-sm font-bold text-white group-hover:text-amber-400">
                       Senthil Nathan
                     </div>
-                    <div className="text-[11px] text-slate-400">Area Owner (Manali Petrochemicals)</div>
+                    <div className="text-xs text-slate-300">Area Owner (Manali Petrochemicals)</div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900/60 text-amber-300 border border-amber-700">
+                <span className="text-xs font-bold px-2.5 py-1 rounded bg-amber-900/60 text-amber-300 border border-amber-700">
                   AREA_OWNER
                 </span>
               </button>
@@ -126,20 +126,20 @@ export default function LoginPage() {
               <button
                 onClick={() => handleQuickLogin('SAFETY_OFFICER', 'safety@opmaint.com')}
                 disabled={loading}
-                className="w-full text-left p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
+                className="w-full text-left p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-emerald-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-emerald-950 border border-emerald-700 flex items-center justify-center text-emerald-400">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-950 border border-emerald-700 flex items-center justify-center text-emerald-400">
                     <Shield className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-emerald-400">
+                    <div className="text-sm font-bold text-white group-hover:text-emerald-400">
                       Priya Sharma
                     </div>
-                    <div className="text-[11px] text-slate-400">Head of Safety & Environmental Lead</div>
+                    <div className="text-xs text-slate-300">Head of Safety & Environmental Lead</div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700">
+                <span className="text-xs font-bold px-2.5 py-1 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700">
                   SAFETY_OFFICER
                 </span>
               </button>
@@ -148,27 +148,27 @@ export default function LoginPage() {
               <button
                 onClick={() => handleQuickLogin('ADMIN', 'admin@opmaint.com')}
                 disabled={loading}
-                className="w-full text-left p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-purple-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
+                className="w-full text-left p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-purple-500 hover:bg-slate-800/60 transition-all group flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-purple-950 border border-purple-700 flex items-center justify-center text-purple-400">
+                  <div className="w-10 h-10 rounded-lg bg-purple-950 border border-purple-700 flex items-center justify-center text-purple-400">
                     <UserCog className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white group-hover:text-purple-400">
+                    <div className="text-sm font-bold text-white group-hover:text-purple-400">
                       Anand Varma
                     </div>
-                    <div className="text-[11px] text-slate-400">Plant Operations Director</div>
+                    <div className="text-xs text-slate-300">Plant Operations Director</div>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-900/60 text-purple-300 border border-purple-700">
+                <span className="text-xs font-bold px-2.5 py-1 rounded bg-purple-900/60 text-purple-300 border border-purple-700">
                   ADMIN
                 </span>
               </button>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-between font-mono">
+          <div className="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between font-mono">
             <span>Password for all: Password123!</span>
             <span>Seed: Ready</span>
           </div>
@@ -196,7 +196,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. requester@opmaint.com"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -208,14 +208,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[48px] rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/30 transition-all mt-2 active:scale-95"
+              className="w-full min-h-[48px] rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition-all mt-2 active:scale-95"
             >
               {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
