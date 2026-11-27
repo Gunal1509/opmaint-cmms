@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { ShieldAlert, PlusCircle, LayoutDashboard, LogOut, UserCheck } from 'lucide-react';
+import { ShieldAlert, PlusCircle, LayoutDashboard, LogOut, UserCheck, FileText } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 
 interface CurrentUser {
@@ -83,6 +83,18 @@ export function Navbar() {
               >
                 <LayoutDashboard className="w-4 h-4 text-emerald-400" />
                 <span className="hidden sm:inline">Dashboard</span>
+              </Link>
+
+              <Link
+                href="/specs"
+                className={`flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                  pathname === '/specs'
+                    ? 'bg-slate-800 text-white'
+                    : 'text-slate-300 hover:bg-slate-800/60 hover:text-white'
+                }`}
+              >
+                <FileText className="w-4 h-4 text-amber-400" />
+                <span className="hidden sm:inline">Swiss Specs</span>
               </Link>
 
               <Link
