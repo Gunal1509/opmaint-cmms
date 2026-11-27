@@ -136,11 +136,18 @@ In an industrial safety system, validity window expiration cannot rely solely on
 
 ## 6. Safety Innovations & Bonus Capabilities
 
-1. **SIMOPS Simultaneous Hazard Conflict Detection (`src/lib/permits/conflict.ts`):**
+1. **Multi-Color Industrial Theme System (Live Palette Switcher):**
+   - Supports 5 authentic industrial colorways switchable on-the-fly from the header or login screen (persisted via `localStorage`):
+     - 🟡 **Safety Amber (Default)**: Caterpillar CAT heavy machinery styling (graphite carbon `#0D0F12` + high-vis warning amber `#F59E0B`).
+     - 🔵 **Steel Cobalt**: Offshore maritime & high-tech petrochemical engineering (deep ocean navy `#080C14` + electric cobalt `#0284C7`).
+     - 🟠 **Safety Orange**: International hazard alert & heavy fabrication (deep charcoal `#0C0D10` + safety orange `#EA580C`).
+     - ⚪ **Daylight Plant**: High-contrast, clean white architectural light mode designed for bright sunlit outdoor facilities.
+     - 🟢 **Safety Emerald**: Classic OSHA environmental safety green & dark slate.
+2. **SIMOPS Simultaneous Hazard Conflict Detection (`src/lib/permits/conflict.ts`):**
    - Automatically cross-checks active/pending permits. If a **Hot Work** permit (flame/sparks) is scheduled in the same area or on the same equipment as an active **Confined Space Entry** permit (volatile vapors/solvents), the system raises a prominent `CRITICAL SIMOPS HAZARD` banner.
-2. **Plant Walk-Around Field Inspection QR Code (`/permits/[id]/public`):**
+3. **Plant Walk-Around Field Inspection QR Code (`/permits/[id]/public`):**
    - Generates a deterministic SVG QR code. Scanning the QR code at the physical barricade opens a mobile-friendly, printable field inspection view displaying real-time validity countdown, approved isolations, live gas readings, and approver signatures without requiring login.
-3. **Canvas Digital Signature Pad (`src/components/permits/signature-pad.tsx`):**
+4. **Canvas Digital Signature Pad (`src/components/permits/signature-pad.tsx`):**
    - Captures smooth touch/mouse signatures during approval and stores the tamper-evident visual signature alongside the timestamp.
 
 ---
