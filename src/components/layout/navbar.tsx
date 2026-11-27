@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { ShieldAlert, PlusCircle, LayoutDashboard, LogOut, UserCheck, FileText } from 'lucide-react';
+import { ShieldAlert, PlusCircle, LayoutDashboard, LogOut, UserCheck, FileText, Video } from 'lucide-react';
 import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 
 interface CurrentUser {
@@ -70,6 +70,18 @@ export function Navbar() {
         <div className="flex items-center gap-2 sm:gap-4">
           {/* Universal Theme Switcher */}
           <ThemeSwitcher variant="dropdown" />
+
+          <Link
+            href="/demo"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono font-bold transition-all border ${
+              pathname === '/demo'
+                ? 'bg-purple-950 text-purple-300 border-purple-500 shadow-sm shadow-purple-900/40'
+                : 'bg-purple-950/40 text-purple-400 border-purple-800/80 hover:bg-purple-900/50 hover:text-purple-200'
+            }`}
+          >
+            <Video className="w-3.5 h-3.5 text-purple-400 animate-pulse" />
+            <span>Demo Video</span>
+          </Link>
 
           {user && (
             <>
