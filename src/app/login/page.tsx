@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ShieldCheck, HardHat, Factory, Shield, UserCog, ArrowRight, Loader2, KeyRound } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -53,13 +54,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex-1 flex items-center justify-center p-4 py-12">
+    <div className="flex-1 flex flex-col items-center justify-center p-4 py-8 space-y-6">
+      {/* Top Floating Color / Theme Selector Bar */}
+      <div className="max-w-4xl w-full flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-lg">
+        <ThemeSwitcher variant="inline" />
+      </div>
+
       <div className="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
         {/* Left Side: Brand & Quick Demo Logins */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-900/30">
+              <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
                 OP
               </div>
               <div>
@@ -215,7 +221,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-[48px] rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 transition-all mt-2 active:scale-95"
+              className="w-full min-h-[48px] rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all mt-2 active:scale-95"
             >
               {loading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />

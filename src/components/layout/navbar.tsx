@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { ShieldAlert, PlusCircle, LayoutDashboard, LogOut, UserCheck } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/theme/theme-switcher';
 
 interface CurrentUser {
   id: string;
@@ -45,12 +46,12 @@ export function Navbar() {
   }[user?.role || 'REQUESTER'];
 
   return (
-    <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         {/* Brand */}
         <div className="flex items-center gap-3">
           <Link href="/dashboard" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-900/30 font-bold text-xl group-hover:bg-emerald-500 transition-colors">
+            <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center text-white shadow-lg shadow-emerald-900/30 font-bold text-xl group-hover:opacity-90 transition-all">
               OP
             </div>
             <div>
@@ -65,8 +66,11 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Navigation & User */}
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Navigation & Theme Switcher */}
+        <div className="flex items-center gap-2 sm:gap-4">
+          {/* Universal Theme Switcher */}
+          <ThemeSwitcher variant="dropdown" />
+
           {user && (
             <>
               <Link
@@ -83,7 +87,7 @@ export function Navbar() {
 
               <Link
                 href="/permits/new"
-                className="flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500 shadow-sm transition-colors"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-md text-sm font-semibold bg-emerald-600 text-white hover:opacity-90 shadow-sm transition-all"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>New Permit</span>
@@ -113,7 +117,7 @@ export function Navbar() {
           {!user && pathname !== '/login' && (
             <Link
               href="/login"
-              className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold bg-emerald-600 text-white hover:opacity-90 transition-all"
             >
               <UserCheck className="w-4 h-4" />
               <span>Demo Login</span>
