@@ -29,18 +29,18 @@ export const THEME_OPTIONS: ThemeOption[] = [
     id: 'amethyst',
     name: 'Royal Amethyst',
     tagline: 'Linear & Vercel Modern Dark SaaS Violet',
-    primaryColor: '#8B5CF6',
+    primaryColor: '#7C3AED',
     bgColor: '#0B0914',
-    borderColor: '#8B5CF6',
+    borderColor: '#7C3AED',
     badge: 'POPULAR',
   },
   {
     id: 'crimson',
     name: 'Crimson Hazard',
     tagline: 'Emergency Stop-Work & Fire Rescue Red Alert',
-    primaryColor: '#EF4444',
+    primaryColor: '#DC2626',
     bgColor: '#0E0809',
-    borderColor: '#EF4444',
+    borderColor: '#DC2626',
     badge: 'CRITICAL',
   },
   {
@@ -65,7 +65,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
     id: 'teal',
     name: 'Matrix Petrol',
     tagline: 'Deep Ocean Cyan & Aquamarine Refinery',
-    primaryColor: '#06B6D4',
+    primaryColor: '#0891B2',
     bgColor: '#041217',
     borderColor: '#22D3EE',
     badge: 'PETROL',
@@ -74,7 +74,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
     id: 'amber',
     name: 'Safety Amber',
     tagline: 'Caterpillar CAT Heavy Industrial Machinery',
-    primaryColor: '#F59E0B',
+    primaryColor: '#D97706',
     bgColor: '#0D0F12',
     borderColor: '#F59E0B',
     badge: 'HIGH-VIS',
@@ -110,7 +110,7 @@ export const THEME_OPTIONS: ThemeOption[] = [
     id: 'emerald',
     name: 'Safety Emerald',
     tagline: 'Classic OSHA Green & Environmental Safety',
-    primaryColor: '#10B981',
+    primaryColor: '#059669',
     bgColor: '#0F172A',
     borderColor: '#10B981',
     badge: 'OSHA',
@@ -140,7 +140,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setThemeState(saved);
         applyTheme(saved);
       } else {
-        // Default to stunning Royal Amethyst
         setThemeState('amethyst');
         applyTheme('amethyst');
       }

@@ -17,6 +17,14 @@ colors:
   status-suspended: "#dc2626"
   status-expired: "#ea580c"
   status-closed: "#475569"
+  theme-amethyst: "#8b5cf6"
+  theme-crimson: "#ef4444"
+  theme-toxic: "#84cc16"
+  theme-amber: "#f59e0b"
+  theme-cobalt: "#0284c7"
+  theme-orange: "#ea580c"
+  theme-teal: "#06b6d4"
+  theme-daylight: "#2563eb"
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"

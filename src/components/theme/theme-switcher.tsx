@@ -25,11 +25,11 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
     return (
       <div className="w-full space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-mono uppercase font-bold text-slate-400 flex items-center gap-1.5">
+          <span className="text-xs font-mono uppercase font-bold text-slate-300 flex items-center gap-1.5">
             <Palette className="w-3.5 h-3.5 text-purple-400" />
             <span>Industrial Theme & Palette:</span>
           </span>
-          <span className="text-[10px] font-mono text-purple-400 font-bold">
+          <span className="text-xs font-mono text-purple-300 font-bold">
             Active: {activeOption.name}
           </span>
         </div>
@@ -41,10 +41,10 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                 key={opt.id}
                 type="button"
                 onClick={() => setTheme(opt.id)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
                   isSelected
                     ? 'bg-slate-800 text-white shadow-lg border-purple-400 scale-105 ring-1 ring-purple-400/50'
-                    : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border-slate-800 hover:border-slate-700'
+                    : 'bg-slate-950/70 text-slate-300 hover:text-white border-slate-800 hover:border-slate-700'
                 }`}
                 title={opt.tagline}
               >
@@ -53,7 +53,7 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                   style={{ backgroundColor: opt.primaryColor }}
                 />
                 <span>{opt.name}</span>
-                {isSelected && <Check className="w-3 h-3 text-purple-400 shrink-0" />}
+                {isSelected && <Check className="w-3.5 h-3.5 text-purple-300 shrink-0" />}
               </button>
             );
           })}
@@ -81,11 +81,11 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
       {open && (
         <div className="absolute right-0 mt-2 w-72 max-h-96 overflow-y-auto rounded-xl bg-slate-900 border border-slate-700 p-2 shadow-2xl z-50 animate-in fade-in zoom-in-95 space-y-1">
           <div className="px-2.5 py-1.5 border-b border-slate-800 flex items-center justify-between sticky top-0 bg-slate-900 z-10">
-            <span className="text-[11px] font-mono uppercase font-bold text-slate-400 flex items-center gap-1.5">
+            <span className="text-xs font-mono uppercase font-bold text-slate-300 flex items-center gap-1.5">
               <Palette className="w-3.5 h-3.5 text-purple-400" />
               <span>Plant Color Theme (10)</span>
             </span>
-            <span className="text-[10px] font-mono text-slate-500">Live Switch</span>
+            <span className="text-xs font-mono text-slate-400">Live Switch</span>
           </div>
 
           <div className="space-y-1 pt-1">
@@ -112,13 +112,13 @@ export function ThemeSwitcher({ variant = 'dropdown' }: { variant?: 'dropdown' |
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold leading-tight truncate">{opt.name}</span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 font-bold border border-slate-700/60">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold border border-slate-700/60">
                         {opt.badge}
                       </span>
                     </div>
-                    <p className="text-[10px] text-slate-400 truncate mt-0.5">{opt.tagline}</p>
+                    <p className="text-xs text-slate-400 truncate mt-0.5">{opt.tagline}</p>
                   </div>
-                  {isSelected && <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />}
+                  {isSelected && <Check className="w-4 h-4 text-purple-300 shrink-0 mt-0.5" />}
                 </button>
               );
             })}

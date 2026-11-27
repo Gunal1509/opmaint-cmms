@@ -41,8 +41,8 @@ body {
   --card-bg: #120e24;
   --subtle-bg: #1a1433;
   --border-color: #2e2154;
-  --primary: #8b5cf6;
-  --primary-hover: #7c3aed;
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
   --primary-text: #ffffff;
   --accent: #a78bfa;
 }
@@ -67,14 +67,14 @@ body {
 
 [data-theme="amethyst"] .bg-emerald-600,
 [data-theme="amethyst"] .bg-emerald-700 {
-  background-color: #8b5cf6 !important;
+  background-color: #7c3aed !important;
   color: #ffffff !important;
   font-weight: 700 !important;
 }
 
 [data-theme="amethyst"] .bg-emerald-600:hover,
 [data-theme="amethyst"] .bg-emerald-700:hover {
-  background-color: #7c3aed !important;
+  background-color: #6d28d9 !important;
 }
 
 [data-theme="amethyst"] .text-emerald-400,

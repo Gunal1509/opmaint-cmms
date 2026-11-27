@@ -61,7 +61,7 @@ export function Navbar() {
                   PTW
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-medium hidden sm:block">Permit to Work Safety System</p>
+              <p className="text-xs text-slate-300 font-medium hidden sm:block">Permit to Work Safety System</p>
             </div>
           </Link>
         </div>
@@ -97,9 +97,9 @@ export function Navbar() {
               <div className="flex items-center gap-2 pl-2 border-l border-slate-800">
                 <div className="text-right hidden md:block">
                   <div className="text-xs font-semibold text-white">{user.name}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{user.email}</div>
+                  <div className="text-xs text-slate-400 font-mono">{user.email}</div>
                 </div>
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded border ${roleBadgeColor}`}>
+                <span className={`text-xs font-bold px-2 py-0.5 rounded border ${roleBadgeColor}`}>
                   {user.role}
                 </span>
 
