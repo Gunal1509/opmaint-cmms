@@ -10,6 +10,7 @@ import {
   Calendar,
   Users,
   AlertTriangle,
+  ShieldAlert,
   ShieldCheck,
   Clock,
   CheckCircle2,
@@ -17,11 +18,16 @@ import {
   FileText,
   Loader2,
   RefreshCw,
+  QrCode,
+  ExternalLink,
+  Printer,
+  X,
 } from 'lucide-react';
 import { PermitBadge } from '@/components/permits/permit-badge';
 import { ActiveCountdown } from '@/components/permits/active-countdown';
 import { AuditTimeline } from '@/components/permits/audit-timeline';
 import { ActionBar } from '@/components/permits/action-bar';
+import { QRCodeSVG } from '@/components/permits/qr-code';
 import { PermitTypeDefinition } from '@/lib/permits/types';
 
 export default function PermitDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -31,6 +37,7 @@ export default function PermitDetailPage({ params }: { params: Promise<{ id: str
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showQrModal, setShowQrModal] = useState(false);
 
   const fetchPermit = async () => {
     setLoading(true);
@@ -84,24 +91,58 @@ export default function PermitDetailPage({ params }: { params: Promise<{ id: str
 
   const { permit, approvals, auditLogs } = data;
   const typeDef: PermitTypeDefinition | undefined = permit.typeDefinition;
+  const conflict = permit.conflictInfo;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 w-full space-y-6 pb-28">
-      {/* Top Breadcrumb Navigation */}
-      <div className="flex items-center justify-between">
+      {/* Top Breadcrumb & Utilities Navigation */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/dashboard"
           className="text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Dashboard
         </Link>
-        <button
-          onClick={fetchPermit}
-          className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
-        >
-          <RefreshCw className="w-3.5 h-3.5" /> Refresh
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowQrModal(true)}
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors"
+          >
+            <QrCode className="w-3.5 h-3.5 text-emerald-400" /> Plant QR Code
+          </button>
+          <Link
+            href={`/permits/${permit.id}/public`}
+            target="_blank"
+            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition-colors"
+          >
+            <ExternalLink className="w-3.5 h-3.5 text-blue-400" /> Public Inspection View
+          </Link>
+          <button
+            onClick={fetchPermit}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+            title="Refresh Permit"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
+
+      {/* SIMOPS Safety Hazard Alert (Hot Work vs Confined Space in same area) */}
+      {conflict?.hasConflict && (
+        <div className="p-4 rounded-xl bg-amber-950/80 border-2 border-amber-600 text-amber-200 shadow-xl space-y-2 animate-pulse">
+          <div className="flex items-center gap-2 font-black text-sm uppercase tracking-wider text-amber-300">
+            <ShieldAlert className="w-5 h-5 text-amber-400 shrink-0" />
+            <span>Simultaneous Operations (SIMOPS) Hazard Detected</span>
+          </div>
+          <p className="text-xs leading-relaxed text-amber-100 font-medium">
+            {conflict.message}
+          </p>
+          <div className="text-[11px] font-mono text-amber-300/90 pt-1">
+            Overlapping Permit: <strong>{conflict.conflictingPermit?.permitNumber}</strong> ({conflict.conflictingPermit?.status}) •
+            Job: {conflict.conflictingPermit?.workDescription}
+          </div>
+        </div>
+      )}
 
       {/* Main Permit Header Banner */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
@@ -343,6 +384,39 @@ export default function PermitDetailPage({ params }: { params: Promise<{ id: str
         </div>
         <AuditTimeline logs={auditLogs} />
       </div>
+
+      {/* QR Code Modal for Plant Walk-Around Scanning */}
+      {showQrModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 space-y-5 text-center shadow-2xl relative">
+            <button
+              onClick={() => setShowQrModal(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-white"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="space-y-1">
+              <h3 className="text-base font-bold text-white">Plant Walk-Around QR Code</h3>
+              <p className="text-xs text-slate-400">Scan at physical barrier or tagged asset for live status</p>
+            </div>
+            <div className="flex justify-center p-3 bg-slate-950 rounded-xl border border-slate-800">
+              <QRCodeSVG value={`https://opmaint.internal/permits/${permit.id}`} size={180} />
+            </div>
+            <div className="text-xs font-mono text-emerald-400 font-bold">
+              {permit.permitNumber}
+            </div>
+            <div className="flex items-center justify-center gap-2 pt-2 border-t border-slate-800">
+              <Link
+                href={`/permits/${permit.id}/public`}
+                target="_blank"
+                className="text-xs text-blue-400 hover:underline flex items-center gap-1 font-semibold"
+              >
+                Open Full Printable Certificate <ExternalLink className="w-3 h-3" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile-First Sticky Action Bar */}
       <ActionBar

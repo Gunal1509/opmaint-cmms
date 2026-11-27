@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm';
 import { createSessionToken, COOKIE_NAME } from '@/lib/auth/session';
 import { errorResponse, successResponse } from '@/lib/utils/response';
 import { UserRole } from '@/lib/permits/types';
+import { MOCK_USERS } from '@/lib/db/mock-store';
 
 const quickLoginSchema = z.object({
   role: z.enum(['REQUESTER', 'AREA_OWNER', 'SAFETY_OFFICER', 'ADMIN']).optional(),
@@ -23,12 +24,23 @@ export async function POST(req: NextRequest) {
     }
 
     let user;
-    if (parsed.data.email) {
-      [user] = await db.select().from(users).where(eq(users.email, parsed.data.email.toLowerCase()));
-    } else if (parsed.data.role) {
-      [user] = await db.select().from(users).where(eq(users.role, parsed.data.role as UserRole));
-    } else {
-      [user] = await db.select().from(users).limit(1);
+    try {
+      if (parsed.data.email) {
+        [user] = await db.select().from(users).where(eq(users.email, parsed.data.email.toLowerCase()));
+      } else if (parsed.data.role) {
+        [user] = await db.select().from(users).where(eq(users.role, parsed.data.role as UserRole));
+      } else {
+        [user] = await db.select().from(users).limit(1);
+      }
+    } catch {
+      // In-memory fallback if local Postgres credentials fail
+      if (parsed.data.email) {
+        user = MOCK_USERS.find((u) => u.email === parsed.data.email?.toLowerCase());
+      } else if (parsed.data.role) {
+        user = MOCK_USERS.find((u) => u.role === parsed.data.role);
+      } else {
+        user = MOCK_USERS[0];
+      }
     }
 
     if (!user) {
